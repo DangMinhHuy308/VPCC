@@ -1,26 +1,85 @@
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Brand colors */
+  --color-background: #faf8f4;
+  --color-foreground: #0f2440;
+  --color-card: #ffffff;
+  --color-card-foreground: #0f2440;
+  --color-primary: #0f2440;
+  --color-primary-foreground: #faf8f4;
+  --color-secondary: #c9a84c;
+  --color-secondary-foreground: #0f2440;
+  --color-muted: #f0ede6;
+  --color-muted-foreground: #64748b;
+  --color-accent: #c9a84c;
+  --color-accent-foreground: #0f2440;
+  --color-border: #e8e4dc;
+  --color-input: #e8e4dc;
+  --color-ring: #0f2440;
+  --color-destructive: #dc2626;
+  --navy: #0f2440;
+  /* Custom brand tokens */
+  --color-navy: #0f2440;
+  --color-navy-2: #1a3a5c;
+  --color-gold: #c9a84c;
+  --color-gold-lt: #e8c97a;
+  --color-cream: #faf8f4;
+
+  --radius: 0.625rem;
+
+  /* Fonts */
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-display: "Playfair Display", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-border);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+/* Shadcn compatibility - map CSS variables to Tailwind v4 */
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+    --destructive: var(--color-destructive);
+    --radius: 0.625rem;
+  }
 }
